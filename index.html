@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Momentum — JEE Self-Study, On Schedule</title>
 <meta name="description" content="Momentum keeps JEE self-study on schedule using implementation intentions, spaced revision, 5-minute ignition and never-miss-twice streaks." />
-<link rel="manifest" href="./manifest.json" />
-<meta name="theme-color" content="#1c1a17" />
-<link rel="apple-touch-icon" href="./icon-192.png" />
 <style>
 :root{
   --bg:#f4f0e8; --surface:#fffdf8; --surface-2:#efe9de; --surface-3:#e6dfd2;
@@ -305,7 +302,7 @@ textarea.input{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
   .side{display:none}
   main{padding:24px 16px 110px}
   .tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;padding:6px;border-radius:20px;background:color-mix(in oklab,var(--surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow-lg);justify-content:space-around}
-  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:14px;font-size:11px;font-weight:600;color:var(--ink-3)}
+  .tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:14px;font-size:11px;font-weight:600;color:var(--ink-3);white-space:nowrap}
   .tabbar button svg{width:20px;height:20px}
   .tabbar button.on{color:var(--ink);background:var(--surface-2)}
   .grid2{grid-template-columns:1fr}
@@ -314,6 +311,127 @@ textarea.input{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
   .m-tools{display:flex!important;position:absolute;top:18px;right:14px;z-index:5;gap:2px}
 }
 .m-tools{display:none}
+
+/* ---------- Test Lab ---------- */
+.tl-tabs{margin-bottom:16px;max-width:100%;overflow-x:auto;white-space:nowrap}
+.tl-head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--hi);color:#fff;font-size:11px;font-weight:700}
+.input.sm{height:36px;padding:0 10px;border-radius:10px;font-size:13px;width:auto;max-width:100%}
+.tl-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tl-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.kpi .lbl{font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.kpi .big{font-family:var(--serif);font-size:30px;line-height:1.1;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .note{font-size:13px;color:var(--ink-2);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock-row{display:grid;grid-template-columns:52px 1fr auto auto;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line);animation:rise .35s both}
+.mock-row:first-child{border-top:0}
+.mock-date{width:52px;height:56px;border-radius:14px;background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.mock-date b{font-family:var(--serif);font-size:22px;font-weight:500}
+.mock-date span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-top:4px}
+.mock-main{min-width:0}
+.mock-title{font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap;letter-spacing:-.01em}
+.mock-subj{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.mock-subj span{display:inline-flex;align-items:center;gap:6px}
+.mock-meta{font-size:12px;color:var(--ink-3);margin-top:4px}
+.mock-score{text-align:right}
+.mock-score .big{font-family:var(--serif);font-size:28px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mock-score .big span{font-size:14px;color:var(--ink-3)}
+.delta{font-size:12px;font-weight:600}
+.delta.up{color:var(--ok)} .delta.down{color:var(--hi)}
+.mock-actions{display:flex;gap:2px}
+.tl-grid{overflow-x:auto;margin:4px 0 16px}
+.tl-grid-in{display:grid;grid-template-columns:104px repeat(5,minmax(62px,1fr));gap:6px;min-width:440px;align-items:center}
+.tl-grid-in .h{font-size:11px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.tl-gs{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
+.input.num{height:38px;padding:0 6px;text-align:center;border-radius:10px;font-variant-numeric:tabular-nums}
+.tl-preview{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px;border-radius:14px;background:var(--surface-2);margin-bottom:8px}
+.tl-preview div{text-align:center;min-width:0}
+.tl-preview b{display:block;font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tl-preview small{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sheet.wide{max-width:720px}
+.vault{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mk{display:flex;flex-direction:column;gap:12px;animation:rise .35s both}
+.mk.resolved{opacity:.62}
+.mk-head{display:flex;align-items:flex-start;gap:10px}
+.mk-head .dot{margin-top:8px}
+.mk-ch{flex:1;min-width:0}
+.mk-ch b{display:block;font-weight:600;letter-spacing:-.01em}
+.mk-ch small{color:var(--ink-3);font-size:12px}
+.mk-note{margin:0;font-size:14px;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.mk-fix{padding:12px 14px;border-radius:12px;background:var(--surface-2);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mk-fix b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.mk-thumb{display:block;width:100%;border-radius:12px;overflow:hidden;background:var(--surface-2);padding:0}
+.mk-thumb img{width:100%;height:160px;object-fit:cover;display:block;transition:transform .4s}
+.mk-thumb:hover img{transform:scale(1.03)}
+.mk-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-3);white-space:nowrap}
+.switch i{width:34px;height:20px;border-radius:99px;background:var(--surface-3);position:relative;transition:background .2s;flex:none}
+.switch i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.2,.9,.3,1.2)}
+.switch.on{color:var(--ok)} .switch.on i{background:var(--ok)} .switch.on i::after{transform:translateX(14px)}
+.tl-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px;border-radius:14px;border:1.5px dashed color-mix(in oklab,var(--ink) 18%,transparent);background:var(--surface-2);cursor:pointer;text-align:center;font-size:13px;font-weight:600;transition:background .2s}
+.tl-drop:hover{background:var(--surface-3)}
+.tl-drop small{font-weight:400;color:var(--ink-3);font-size:12px}
+.tl-prev{display:flex;gap:12px;align-items:center;margin-top:10px;font-size:13px;color:var(--ink-2)}
+.tl-prev img{width:96px;height:72px;object-fit:cover;border-radius:10px;background:var(--surface-2)}
+.chart{width:100%;overflow-x:auto}
+.chart svg{display:block;min-width:520px;width:100%;height:auto}
+.chart text{font-size:12px;fill:var(--ink-3);font-family:var(--sans)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink-3);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.donut-wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.donut-wrap svg{flex:none}
+.tl-leg{flex:1;min-width:180px}
+.tl-leg-row{display:grid;grid-template-columns:10px 1fr auto 44px;gap:10px;align-items:center;font-size:13px;padding:6px 0;font-variant-numeric:tabular-nums}
+.tl-leg-row i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.rec-big{font-family:var(--serif);font-size:44px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rz-row{display:grid;grid-template-columns:22px minmax(0,1.3fr) minmax(44px,1fr) 24px auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.rz-row:first-child{border-top:0}
+.rz-row .rank{font-family:var(--serif);font-size:18px;color:var(--ink-3)}
+.rz-row .track{height:8px;border-radius:8px;background:var(--surface-2);overflow:hidden}
+.rz-row .track i{display:block;height:100%;border-radius:8px;background:var(--c)}
+.ord-row{display:grid;grid-template-columns:minmax(0,1.2fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.ord-row:first-child{border-top:0}
+.ord-row .ord-name{font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ord-row .ord-stat{text-align:right;font-variant-numeric:tabular-nums}
+.ord-row .ord-stat b{font-weight:600;display:block;line-height:1.2}
+.ord-row .ord-stat small{font-size:11px;color:var(--ink-3)}
+.ch-mk-pill{margin-left:8px;vertical-align:1px;border:0;cursor:pointer;transition:transform .15s,opacity .2s}
+.ch-mk-pill:hover{transform:translateY(-1px);opacity:.9}
+.backup-box{padding:14px;border-radius:14px;background:var(--surface-2);margin:14px 0 16px}
+.backup-box .lbl{font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:4px}
+.backup-box .help{font-size:12px;color:var(--ink-3);margin:0 0 12px}
+.backup-box .row2{gap:8px}
+.review-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.review-type{padding:16px;border-radius:16px;background:color-mix(in oklab,var(--c) 11%,var(--surface-2))}
+.review-type .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.review-type h3{font-family:var(--serif);font-weight:500;font-size:20px;margin:6px 0 4px}
+.review-type p{margin:0;font-size:13px;color:var(--ink-2)}
+.review-group{margin-top:18px}
+.review-group > h3{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.review-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.review-item:first-of-type{border-top:0}
+.review-item .rule{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.review-item .meta{font-size:12px;color:var(--ink-3);margin-top:2px}
+.review-item .note{font-size:13px;color:var(--ink-2);margin-top:4px;overflow-wrap:anywhere}
+.lightbox img{width:100%;border-radius:14px;display:block}
+.grid2.tl-even{grid-template-columns:1fr 1fr}
+@media (max-width:960px){.tl-kpis{grid-template-columns:repeat(2,1fr)}.vault{grid-template-columns:1fr}.grid2.tl-even{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .mock-row{grid-template-columns:44px 1fr;gap:8px 12px;align-items:start}
+  .mock-date{width:44px;height:50px;grid-row:span 3}
+  .mock-score{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:10px}
+  .mock-score .big{font-size:24px}
+  .mock-actions{grid-column:2;margin-left:-8px}
+  .row3{grid-template-columns:1fr 1fr}
+  .review-top{grid-template-columns:1fr}
+  .tl-head-actions{width:100%}
+  .tl-head-actions .btn{flex:1}
+  .tl-preview{grid-template-columns:1fr 1fr}
+  .tl-kpis{gap:10px}
+  .rz-row{grid-template-columns:20px minmax(0,1fr) auto auto;gap:8px}
+  .rz-row .track{display:none}
+}
 @media (max-width:720px){
   .hero{grid-template-columns:1fr;padding:22px}
   .hero-actions{min-width:0;flex-direction:row;flex-wrap:wrap}
@@ -345,7 +463,6 @@ textarea.input{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
   </aside>
   <div class="m-tools"><button class="icon-btn" id="mThemeBtn" data-action="theme" aria-label="Toggle theme"></button><button class="icon-btn" data-action="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
   <main id="view"></main>
-<footer style="text-align:center;font-size:12px;color:var(--ink-3);padding:16px 0 90px;opacity:.75">Made by Krithan</footer>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Primary mobile"></nav>
 <div id="focus" class="focus hidden" role="dialog" aria-label="Focus session"></div>
@@ -384,6 +501,9 @@ const ICON = {
   trend:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>',
   target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
   close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  testlab:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
 };
 
 const SUBJ = {
@@ -458,7 +578,7 @@ let mem=null;
 function seedChapters(){return Object.entries(SYLLABUS).flatMap(([s,arr])=>arr.map(name=>({id:uid(),s,name,stage:0,rev:0,next:null})))}
 function fresh(){
   return {v:1,createdAt:todayKey(),
-    settings:{name:'',main:'2027-01-21',adv:'2027-05-23',theme:null,onboarded:false},
+    settings:{name:'',main:'2027-01-20',adv:'2027-05-23',theme:null,onboarded:false},
     template:DEFAULT_TEMPLATE.map(b=>({...b})),days:{},chapters:seedChapters(),
     sessions:[],reflections:{},parking:[],focus:null};
 }
@@ -527,7 +647,7 @@ function confetti(){
 }
 
 /* ---------- Shell ---------- */
-const NAV=[['today','Today'],['syllabus','Syllabus'],['progress','Progress'],['reflect','Shutdown']];
+const NAV=[['today','Today'],['syllabus','Syllabus'],['testlab','Test Lab'],['progress','Progress'],['reflect','Shutdown']];
 function renderShell(){
   const nav=NAV.map(([id,l])=>`<button class="${view===id?'on':''}" data-action="nav" data-v="${id}">${ICON[id]}<span>${l}</span></button>`).join('');
   $('#nav').innerHTML=nav;$('#tabbar').innerHTML=nav;
@@ -538,7 +658,8 @@ function renderShell(){
 function render(){
   renderShell();
   const v=$('#view');
-  v.innerHTML=`<div class="view">${({today:renderToday,syllabus:renderSyllabus,progress:renderProgress,reflect:renderReflect})[view]()}</div>`;
+  v.innerHTML=`<div class="view">${({today:renderToday,syllabus:renderSyllabus,testlab:()=>renderTestLab(),progress:renderProgress,reflect:renderReflect})[view]()}</div>`;
+  if(view==='testlab'&&typeof tlAfterRender==='function')tlAfterRender();
 }
 
 /* ---------- TODAY ---------- */
@@ -667,10 +788,20 @@ function renderSyllabus(){
       <div class="meter"><i style="width:${n3/L*100}%;background:${SUBJ[s].c}"></i><i style="width:${n2/L*100}%;background:color-mix(in oklab,${SUBJ[s].c} 60%,var(--surface-2))"></i><i style="width:${n1/L*100}%;background:color-mix(in oklab,${SUBJ[s].c} 30%,var(--surface-2))"></i></div>
       <div class="muted" style="font-size:12px;margin-top:10px">${n3} mastered · ${n2} practised · ${n1} learned · ${L-n1-n2-n3} to go</div></button>`;
   }).join('');
+  const mkCounts={};
+  if(typeof TL!=='undefined'&&Array.isArray(TL.mistakes)){
+    TL.mistakes.forEach(m=>{
+      if(m.resolved||m.subject!==sylFilter)return;
+      const key=(m.chapter||'').trim().toLowerCase();
+      if(key)mkCounts[key]=(mkCounts[key]||0)+1;
+    });
+  }
   const rows=S.chapters.filter(c=>c.s===sylFilter).map(c=>{
     let badge='<span class="badge">Not started</span>';
     if(c.stage>0&&c.next){const d=diffDays(k,c.next);badge=d<=0?'<span class="badge due">Revise today</span>':`<span class="badge">Revise in ${d}d</span>`}
-    return `<div class="ch-row" style="--c:${SUBJ[c.s].c}"><div class="ch-name">${esc(c.name)}${c.rev?`<small>${c.rev} spaced review${c.rev>1?'s':''} done</small>`:''}</div>
+    const mc=mkCounts[c.name.trim().toLowerCase()]||0;
+    const mkPill=mc?`<button type="button" class="tag ch-mk-pill" style="--c:var(--hi)" data-action="tl-goto-ch" data-s="${c.s}" data-ch="${esc(c.name)}" title="View unresolved mistakes for ${esc(c.name)}">${mc} mistake${mc>1?'s':''}</button>`:'';
+    return `<div class="ch-row" style="--c:${SUBJ[c.s].c}"><div class="ch-name">${esc(c.name)}${mkPill}${c.rev?`<small>${c.rev} spaced review${c.rev>1?'s':''} done</small>`:''}</div>
       <div class="stepper">${['Theory','Problems','PYQs'].map((l,i)=>`<button class="${c.stage>i?'on':''}" data-action="stage" data-id="${c.id}" data-st="${i+1}">${l}</button>`).join('')}</div>${badge}</div>`;
   }).join('');
   return `<header class="page-head"><div><p class="eyebrow">Syllabus map</p><h1>${Math.round(total*100)}% exam-ready</h1>
@@ -833,8 +964,8 @@ function showReward(min,b){
 }
 
 /* ---------- Modals ---------- */
-function openModal(html){const m=$('#modal');m.innerHTML=`<div class="sheet">${html}</div>`;m.classList.remove('hidden');setTimeout(()=>m.querySelector('input:not([type=radio]):not([type=checkbox])')?.focus(),60)}
-function closeModal(){const m=$('#modal');m.classList.add('hidden');m.innerHTML=''}
+function openModal(html,cls=''){const m=$('#modal');m.innerHTML=`<div class="sheet ${cls}">${html}</div>`;m.classList.remove('hidden');setTimeout(()=>m.querySelector('input:not([type=radio]):not([type=checkbox])')?.focus(),60)}
+function closeModal(){if(typeof tlPending!=='undefined'&&tlPending&&tlPending.url){URL.revokeObjectURL(tlPending.url);tlPending=null}const m=$('#modal');m.classList.add('hidden');m.innerHTML=''}
 function blockModal(id){
   const k=todayKey(),b=id?findBlock(k,id):{subject:'P',title:'',start:fromMin(Math.ceil(nowMin()/15)*15),dur:60,cue:''};
   openModal(`<h2>${id?'Edit block':'New block'}</h2><p class="sub">Attach a cue. "After X, I will Y" turns intentions into automatic actions.</p>
@@ -849,11 +980,20 @@ function blockModal(id){
 }
 function settingsModal(){
   const st=S.settings;
-  openModal(`<h2>Settings</h2><p class="sub">Your data lives only on this device.</p><form id="settingsForm">
+  openModal(`<h2>Settings</h2><p class="sub">Your data lives only on this device. Export a backup before clearing browser data or switching devices.</p><form id="settingsForm">
     <div class="field"><label for="sName">Your name</label><input class="input" id="sName" name="name" value="${esc(st.name)}"></div>
     <div class="row2"><div class="field"><label for="sMain">JEE Main date</label><input class="input" type="date" id="sMain" name="main" value="${st.main}"></div>
       <div class="field"><label for="sAdv">JEE Advanced date</label><input class="input" type="date" id="sAdv" name="adv" value="${st.adv}"></div></div>
-    <p class="muted" style="font-size:12px;margin:-6px 0 16px">Defaults are estimates — update them once NTA / the IIT announce official dates.</p>
+    <p class="muted" style="font-size:12px;margin:-6px 0 4px">Defaults are estimates — update them once NTA / the IIT announce official dates.</p>
+    <div class="backup-box">
+      <div class="lbl">Backup &amp; restore</div>
+      <p class="help">Includes your schedule, syllabus, mocks, mistakes, and screenshots in one file.</p>
+      <div class="row2">
+        <button type="button" class="btn sm soft" data-action="export-backup" id="exportBackupBtn">Export backup (.json)</button>
+        <button type="button" class="btn sm soft" data-action="import-backup" id="importBackupBtn">Import backup (.json)</button>
+      </div>
+      <input type="file" id="importBackupFile" accept="application/json,.json" class="hidden">
+    </div>
     <div class="sheet-actions"><button type="button" class="btn ghost" data-action="reset" style="color:var(--hi)">Reset all data</button><span class="spacer"></span>
       <button type="button" class="btn soft" data-action="close-modal">Cancel</button><button class="btn primary" type="submit">Save</button></div></form>`);
 }
@@ -922,7 +1062,7 @@ const handlers={
   'park-done':el=>{const p=S.parking.find(x=>x.id===el.dataset.id);if(p){p.done=el.checked;save()}},
   'reflect-edit':()=>{draft={energy:S.reflections[todayKey()]?.energy||0,editing:true};render()},
   'close-modal':closeModal,
-  reset:()=>{if(confirm('Erase all Momentum data on this device?')){S=fresh();save();closeModal();render();onboarding()}},
+  reset:async ()=>{if(!confirm('Erase ALL Momentum data on this device — including your schedule, syllabus, mocks, mistakes, and screenshots?'))return;S=fresh();save();if(typeof tlResetAll==='function')await tlResetAll();closeModal();render();onboarding()},
 };
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-action]');if(!el)return;
@@ -992,11 +1132,626 @@ function cueEngine(){
 })();
 </script>
 <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js');
+/* =========================================================
+   Test Lab — Mocks & Mistakes Tracker
+   Storage (fully isolated from core Momentum data):
+   • localStorage  "momentum_test_lab_v1"   → tests + mistakes (text only)
+   • IndexedDB     "momentum_test_lab_images" → compressed JPEG screenshots (<100 KB)
+     (fallback if IndexedDB is unavailable: compressed data URL inline)
+   ========================================================= */
+const TL_KEY='momentum_test_lab_v1';
+const TL_SOURCES={coaching:'Coaching',series:'Online Test Series',pyp:'PYP',custom:'Custom'};
+const TL_EXAMS={
+  main:{label:'JEE Main · 300',short:'Main',max:100,neg:1},
+  adv1:{label:'JEE Adv · Paper 1',short:'Adv P1',max:60,neg:1},
+  adv2:{label:'JEE Adv · Paper 2',short:'Adv P2',max:60,neg:1},
+  custom:{label:'Custom max marks',short:'Custom',max:null,neg:1},
+};
+const TL_ORDERS=['P → C → M','P → M → C','C → P → M','C → M → P','M → P → C','M → C → P'];
+const TL_TYPES={
+  silly:{label:'Silly / Calculation',c:'var(--mat)',rec:true,tip:'Write every step. Re-check signs, units and powers of ten before you bubble.'},
+  reading:{label:'Reading / Misread',c:'var(--rev)',rec:true,tip:'Underline what is asked — "incorrect", "NOT", units, ranges. Read the last line twice.'},
+  formula:{label:'Formula / Memory',c:'var(--phy)',rec:true,tip:'Spend 2 minutes before the test writing your formula sheet from memory.'},
+  concept:{label:'Conceptual Gap',c:'var(--tst)',rec:false,tip:'Unsure of the concept? Skip on the first pass — don\'t gamble negative marks on a gap.'},
+  time:{label:'Time / Panic',c:'var(--che)',rec:false,tip:'Follow your attempt order. No progress in 2 minutes → mark it and move on.'},
+};
+const TL_SUBJ=['P','C','M'];
+
+function tlLoad(){try{const t=JSON.parse(localStorage.getItem(TL_KEY));if(t&&t.v===1&&Array.isArray(t.tests)&&Array.isArray(t.mistakes))return t}catch(e){} return {v:1,tests:[],mistakes:[]}}
+let TL=tlLoad();
+let tlMem=false;
+function tlSave(){try{localStorage.setItem(TL_KEY,JSON.stringify(TL))}catch(e){if(!tlMem){tlMem=true;toast('Couldn\'t save Test Lab data to this browser. Changes are kept only for this session.')}}}
+
+let tlTab='mocks';
+const tlHF={src:'all',exam:'all'};                          // history filters
+const tlVF={s:'all',ch:'all',type:'all',status:'unresolved'}; // vault filters
+const tlAF={src:'all',exam:'all'};                          // analytics filters
+let tlRG='subject';                                           // review grouping
+let tlPending=null;                                           // pending screenshot {blob,url} | 'remove'
+const tlImgCache={};
+
+/* ---------- IndexedDB (images) ---------- */
+const TLDB={
+  p:null,
+  open(){
+    if(this.p)return this.p;
+    this.p=new Promise((res,rej)=>{
+      try{
+        if(!('indexedDB' in window))return rej(new Error('no-idb'));
+        const r=indexedDB.open('momentum_test_lab_images',1);
+        r.onupgradeneeded=()=>r.result.createObjectStore('images');
+        r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);
+      }catch(e){rej(e)}
     });
+    this.p.catch(()=>{this.p=null});
+    return this.p;
+  },
+  async tx(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('images',mode);const out=fn(t.objectStore('images'));t.oncomplete=()=>res(out&&out.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
+  put(k,blob){return this.tx('readwrite',s=>s.put(blob,k))},
+  get(k){return this.tx('readonly',s=>s.get(k))},
+  del(k){return this.tx('readwrite',s=>s.delete(k))},
+  getAll(){
+    return this.open().then(db=>new Promise((res,rej)=>{
+      const t=db.transaction('images','readonly'),st=t.objectStore('images'),out={};
+      const req=st.openCursor();
+      req.onsuccess=e=>{const cur=e.target.result;if(cur){out[cur.key]=cur.value;cur.continue()}else res(out)};
+      req.onerror=()=>rej(req.error);t.onerror=()=>rej(t.error);
+    }));
+  },
+  clear(){return this.tx('readwrite',s=>s.clear())},
+};
+function tlDataURLToBlob(dataURL){
+  const parts=String(dataURL).split(',');
+  const mime=(parts[0].match(/:(.*?);/)||[])[1]||'image/jpeg';
+  const bin=atob(parts[1]||'');
+  const arr=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return new Blob([arr],{type:mime});
+}
+async function tlResetAll(){
+  Object.keys(tlImgCache).forEach(k=>{URL.revokeObjectURL(tlImgCache[k]);delete tlImgCache[k]});
+  TL={v:1,tests:[],mistakes:[]};
+  try{localStorage.removeItem(TL_KEY)}catch(e){}
+  try{await TLDB.clear()}catch(e){}
+}
+async function tlCompress(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('bad-image'));i.src=url});
+    let maxSide=1400,q=.82,blob=null;
+    for(let n=0;n<14;n++){
+      const sc=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+      const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*sc));c.height=Math.max(1,Math.round(img.naturalHeight*sc));
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+      blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+      if(blob&&blob.size<=100*1024)break;
+      if(q>.55)q-=.08;else maxSide=Math.round(maxSide*.8);
+    }
+    return blob;
+  }finally{URL.revokeObjectURL(url)}
+}
+const tlBlobToDataURL=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)});
+async function tlImgURL(m){
+  if(m.imgData)return m.imgData;
+  if(!m.img)return null;
+  if(tlImgCache[m.img])return tlImgCache[m.img];
+  try{const b=await TLDB.get(m.img);if(!b)return null;return tlImgCache[m.img]=URL.createObjectURL(b)}catch(e){return null}
+}
+function tlDropImage(m){if(m.img){TLDB.del(m.img).catch(()=>{});if(tlImgCache[m.img]){URL.revokeObjectURL(tlImgCache[m.img]);delete tlImgCache[m.img]}}m.img=null;m.imgData=null}
+
+/* ---------- Calculations ---------- */
+function tlCalc(t){
+  let total=0,max=0,c=0,i=0,u=0;
+  TL_SUBJ.forEach(s=>{const x=t.subj?.[s]||{};total+=+x.marks||0;max+=+x.max||0;c+=+x.correct||0;i+=+x.incorrect||0;u+=+x.unattempted||0});
+  const neg=i*(+t.neg||0);
+  return {total,max,c,i,u,neg,pct:max?total/max*100:0,acc:(c+i)?c/(c+i)*100:0};
+}
+const tlNum=v=>Math.round(v*10)/10;
+const tlSorted=list=>[...list].sort((a,b)=>a.date===b.date?(a.createdAt||0)-(b.createdAt||0):a.date<b.date?-1:1);
+const tlFiltered=f=>TL.tests.filter(t=>(f.src==='all'||t.source===f.src)&&(f.exam==='all'||t.exam===f.exam));
+const tlTestById=id=>TL.tests.find(t=>t.id===id);
+const tlShortDate=k=>parseKey(k).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const tlSel=(f,val,opts,label)=>`<select class="input sm" data-tlf="${f}" aria-label="${esc(label)}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${v===val?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+const tlSrcOpts=[['all','All sources'],...Object.entries(TL_SOURCES)];
+const tlExamOpts=[['all','All exam types'],...Object.entries(TL_EXAMS).map(([k,v])=>[k,v.label])];
+const tlTypeTag=t=>`<span class="tag" style="--c:${TL_TYPES[t]?.c||'var(--tst)'}">${esc(TL_TYPES[t]?.label||t)}</span>`;
+
+/* ---------- Page ---------- */
+function renderTestLab(){
+  const unres=TL.mistakes.filter(m=>!m.resolved).length;
+  const n=TL.tests.length;
+  const tabs=[['mocks','Mocks'],['vault','Mistake Vault'],['analytics','Analytics']];
+  const body=tlTab==='vault'?tlVault():tlTab==='analytics'?tlAnalytics():tlMocks();
+  return `<header class="page-head"><div><p class="eyebrow">Test Lab · Mocks & mistakes</p>
+      <h1>${n||TL.mistakes.length?`${n} mock${n===1?'':'s'} · ${TL.mistakes.length} mistake${TL.mistakes.length===1?'':'s'} logged`:'Your Test Lab'}</h1>
+      <p class="sub">A mock is only half done until its mistakes are logged. Every mistake you write down is a mark you only lose once.</p></div>
+      <div class="tl-head-actions">
+        <button class="btn soft" data-action="tl-review" id="tlReviewBtn">${ICON.target} Pre-test review${unres?` <span class="count">${unres}</span>`:''}</button>
+        <button class="btn primary" data-action="${tlTab==='vault'?'tl-add-mistake':'tl-add-test'}" id="tlPrimaryBtn">${ICON.plus} ${tlTab==='vault'?'Add mistake':'Log mock'}</button>
+      </div></header>
+    <div class="seg tl-tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${tlTab===k}" class="${tlTab===k?'on':''}" data-action="tl-tab" data-t="${k}" id="tlTab-${k}">${l}${k==='vault'&&unres?` · ${unres}`:''}</button>`).join('')}</div>
+    ${body}`;
+}
+
+/* ---------- 1. Mocks ---------- */
+function tlMocks(){
+  const all=tlSorted(TL.tests);
+  const calcs=all.map(t=>({t,c:tlCalc(t)}));
+  const best=calcs.reduce((a,x)=>!a||x.c.pct>a.c.pct?x:a,null);
+  const last5=calcs.slice(-5);
+  const avg=last5.length?last5.reduce((a,x)=>a+x.c.pct,0)/last5.length:0;
+  const avgAcc=last5.length?last5.reduce((a,x)=>a+x.c.acc,0)/last5.length:0;
+  const negTot=last5.reduce((a,x)=>a+x.c.neg,0);
+  const kpis=`<section class="tl-kpis">
+    <div class="card kpi"><div class="lbl">Mocks logged</div><div class="big">${all.length}</div><div class="note">${all.length?`Last: ${tlShortDate(all[all.length-1].date)}`:'Start with your latest one'}</div></div>
+    <div class="card kpi"><div class="lbl">Best score</div><div class="big">${best?`${tlNum(best.c.pct)}%`:'—'}</div><div class="note">${best?esc(best.t.name):'—'}</div></div>
+    <div class="card kpi"><div class="lbl">Avg · last 5</div><div class="big">${last5.length?`${tlNum(avg)}%`:'—'}</div><div class="note">${last5.length?`${tlNum(avgAcc)}% accuracy`:'—'}</div></div>
+    <div class="card kpi"><div class="lbl">Negatives · last 5</div><div class="big" style="${negTot?'color:var(--hi)':''}">${last5.length?`−${tlNum(negTot)}`:'—'}</div><div class="note">${last5.length?'marks given away':'—'}</div></div>
+  </section>`;
+  const list=tlFiltered(tlHF);
+  const sorted=tlSorted(list).reverse();
+  const rows=sorted.map((t,i)=>{
+    const c=tlCalc(t);
+    const prev=tlSorted(TL.tests.filter(x=>x.exam===t.exam)).filter(x=>x.date<t.date||(x.date===t.date&&(x.createdAt||0)<(t.createdAt||0))).pop();
+    const d=prev?c.pct-tlCalc(prev).pct:null;
+    const mc=TL.mistakes.filter(m=>m.testId===t.id).length;
+    const dt=parseKey(t.date);
+    return `<div class="mock-row" style="animation-delay:${Math.min(i,10)*30}ms">
+      <div class="mock-date"><b>${dt.getDate()}</b><span>${dt.toLocaleDateString('en-IN',{month:'short'})}</span></div>
+      <div class="mock-main">
+        <div class="mock-title">${esc(t.name)} <span class="tag" style="--c:var(--tst)">${esc(TL_SOURCES[t.source]||t.source)}</span><span class="tag" style="--c:var(--ink-2)">${esc(TL_EXAMS[t.exam]?.short||t.exam)}</span></div>
+        <div class="mock-subj">${TL_SUBJ.map(s=>`<span style="--c:${SUBJ[s].c}"><i class="dot"></i>${SUBJ[s].name.slice(0,4)} ${tlNum(+t.subj[s].marks||0)}/${tlNum(+t.subj[s].max||0)}</span>`).join('')}</div>
+        <div class="mock-meta">Accuracy ${tlNum(c.acc)}% · −${tlNum(c.neg)} negative · ${c.u} skipped${t.order?` · ${esc(t.order)}`:''} · ${mc} mistake${mc===1?'':'s'} logged</div>
+      </div>
+      <div class="mock-score"><div class="big">${tlNum(c.total)}<span>/${tlNum(c.max)}</span></div>
+        <div class="muted" style="font-size:13px">${tlNum(c.pct)}%${d!==null?` <span class="delta ${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${tlNum(Math.abs(d))}</span>`:''}</div></div>
+      <div class="mock-actions">
+        <button class="btn xs soft" data-action="tl-add-mistake" data-test="${t.id}" title="Log a mistake from this mock">${ICON.plus.replace('<svg','<svg width="12" height="12"')} Mistake</button>
+        <button class="icon-btn" data-action="tl-edit-test" data-id="${t.id}" title="Edit" aria-label="Edit test">${ICON.edit}</button>
+        <button class="icon-btn" data-action="tl-del-test" data-id="${t.id}" title="Delete" aria-label="Delete test">${ICON.trash}</button>
+      </div></div>`;
+  }).join('');
+  const empty=TL.tests.length
+    ?'<div class="empty">No mocks match these filters.</div>'
+    :`<div class="empty"><p style="margin:0 0 14px">No mocks yet. Log your latest one — even a bad score is useful data.</p><button class="btn primary sm" data-action="tl-add-test">${ICON.plus} Log your first mock</button></div>`;
+  return `${kpis}<section class="card"><div class="card-head" style="flex-wrap:wrap"><h2>History</h2>
+      <div class="tl-filters">${tlSel('h.src',tlHF.src,tlSrcOpts,'Filter by source')}${tlSel('h.exam',tlHF.exam,tlExamOpts,'Filter by exam type')}</div></div>
+      <div>${rows||empty}</div></section>`;
+}
+
+function tlTestModal(id){
+  const t=id?tlTestById(id):null;
+  const exam=t?.exam||'main',preset=TL_EXAMS[exam];
+  const v=(s,k)=>{if(!t)return k==='max'?(preset.max??''):'';const x=t.subj[s]?.[k];return (k==='marks'&&t.subj[s]?.auto)?'':(x??'')};
+  openModal(`<h2>${t?'Edit mock':'Log a mock'}</h2><p class="sub">Numbers first, feelings later. Honest data is what moves your rank.</p>
+    <form id="testForm" data-id="${id||''}" autocomplete="off">
+      <div class="row2"><div class="field"><label for="tfName">Test name</label><input class="input" id="tfName" name="name" required placeholder="e.g. AITS Full Test 4" value="${esc(t?.name||'')}"></div>
+        <div class="field"><label for="tfDate">Date</label><input class="input" type="date" id="tfDate" name="date" required value="${t?.date||todayKey()}"></div></div>
+      <div class="row2"><div class="field"><label for="tfSource">Source</label><select class="input" id="tfSource" name="source">${Object.entries(TL_SOURCES).map(([k,l])=>`<option value="${k}" ${(t?.source||'coaching')===k?'selected':''}>${l}</option>`).join('')}</select></div>
+        <div class="field"><label for="tfExam">Exam type</label><select class="input" id="tfExam" name="exam">${Object.entries(TL_EXAMS).map(([k,x])=>`<option value="${k}" ${exam===k?'selected':''}>${x.label}</option>`).join('')}</select></div></div>
+      <div class="row3">
+        <div class="field ${exam==='custom'?'':'hidden'}" id="tfCustomWrap"><label for="tfCustom">Total max marks</label><input class="input" type="number" min="1" step="1" id="tfCustom" name="customMax" value="${t?.customMax||''}" placeholder="e.g. 240"></div>
+        <div class="field"><label for="tfNeg">Marks lost per wrong</label><input class="input" type="number" min="0" step="0.25" id="tfNeg" name="neg" value="${t?.neg??preset.neg}"></div>
+        <div class="field"><label for="tfOrder">Attempt order</label><select class="input" id="tfOrder" name="order">${TL_ORDERS.map(o=>`<option ${(t?.order||'C → P → M')===o?'selected':''}>${o}</option>`).join('')}</select></div>
+      </div>
+      <div class="field" style="margin-bottom:6px"><label>Subject-wise breakdown</label><span class="help" id="tfHelp">${exam==='main'?'Leave Marks blank to auto-calculate at +4 / −1.':'Enter marks as scored (partial marking included).'}</span></div>
+      <div class="tl-grid"><div class="tl-grid-in">
+        <span></span><span class="h">Marks</span><span class="h">Max</span><span class="h">Correct</span><span class="h">Wrong</span><span class="h">Skipped</span>
+        ${TL_SUBJ.map(s=>`<span class="tl-gs" style="--c:${SUBJ[s].c}"><i class="dot"></i>${SUBJ[s].name}</span>
+          ${['marks','max','correct','incorrect','unattempted'].map(k=>`<input class="input num" type="number" step="${k==='marks'||k==='max'?'0.25':'1'}" ${k==='marks'?'':'min="0"'} name="${s}_${k}" id="tf_${s}_${k}" aria-label="${SUBJ[s].name} ${k}" value="${v(s,k)}">`).join('')}`).join('')}
+      </div></div>
+      <div class="tl-preview" id="tfPreview"></div>
+      <div class="sheet-actions"><span class="spacer"></span><button type="button" class="btn soft" data-action="close-modal">Cancel</button><button class="btn primary" type="submit">${t?'Save changes':'Save mock'}</button></div>
+    </form>`,'wide');
+  tlUpdatePreview($('#testForm'));
+}
+function tlReadTestForm(f){
+  const fd=new FormData(f),g=n=>fd.get(n);
+  const negRaw=parseFloat(g('neg'));
+  const t={name:(g('name')||'').trim()||'Untitled mock',date:g('date')||todayKey(),source:g('source')||'coaching',exam:g('exam')||'main',
+    customMax:g('exam')==='custom'?(+g('customMax')||null):null,neg:isNaN(negRaw)?1:Math.max(0,negRaw),order:g('order')||'',subj:{}};
+  TL_SUBJ.forEach(s=>{
+    const num=k=>{const x=g(`${s}_${k}`);return x===''||x==null||isNaN(+x)?null:+x};
+    const o={max:Math.max(0,num('max')??0),correct:Math.max(0,num('correct')??0),incorrect:Math.max(0,num('incorrect')??0),unattempted:Math.max(0,num('unattempted')??0)};
+    const m=num('marks');
+    o.auto=m===null&&t.exam==='main';
+    o.marks=m!==null?m:(t.exam==='main'?o.correct*4-o.incorrect*t.neg:0);
+    t.subj[s]=o;
+  });
+  return t;
+}
+function tlUpdatePreview(f){
+  if(!f)return;
+  const t=tlReadTestForm(f),c=tlCalc(t);
+  TL_SUBJ.forEach(s=>{const el=f.querySelector(`[name=${s}_marks]`);if(el)el.placeholder=t.exam==='main'?String(tlNum(t.subj[s].correct*4-t.subj[s].incorrect*t.neg)):'0'});
+  const over=TL_SUBJ.some(s=>t.subj[s].max&&t.subj[s].marks>t.subj[s].max);
+  $('#tfPreview').innerHTML=`<div><small>Total</small><b>${tlNum(c.total)}<span class="muted" style="font-size:14px">/${tlNum(c.max)}</span></b></div>
+    <div><small>Percentage</small><b>${tlNum(c.pct)}%</b></div><div><small>Accuracy</small><b>${tlNum(c.acc)}%</b></div>
+    <div><small>Negative lost</small><b style="${c.neg?'color:var(--hi)':''}">−${tlNum(c.neg)}</b></div>
+    ${over?'<div style="grid-column:1/-1;font-size:12px;color:var(--hi)">Some subject marks exceed their max — double-check.</div>':''}`;
+}
+function tlApplyExam(f){
+  const exam=f.exam.value,p=TL_EXAMS[exam];
+  $('#tfCustomWrap').classList.toggle('hidden',exam!=='custom');
+  $('#tfHelp').textContent=exam==='main'?'Leave Marks blank to auto-calculate at +4 / −1.':'Enter marks as scored (partial marking included).';
+  if(p.max!=null)TL_SUBJ.forEach(s=>f[`${s}_max`].value=p.max);else tlDistributeMax(f);
+  f.neg.value=p.neg;
+}
+function tlDistributeMax(f){
+  const tot=+f.customMax.value;if(!tot)return;
+  const base=Math.floor(tot/3),rem=tot-base*3;
+  TL_SUBJ.forEach((s,i)=>f[`${s}_max`].value=base+(i<rem?1:0));
+}
+
+/* ---------- 2. Mistake Vault ---------- */
+function tlVaultList(){
+  return TL.mistakes.filter(m=>(tlVF.s==='all'||m.subject===tlVF.s)&&(tlVF.ch==='all'||m.chapter===tlVF.ch)&&(tlVF.type==='all'||m.type===tlVF.type)
+    &&(tlVF.status==='all'||(tlVF.status==='resolved'?m.resolved:!m.resolved)))
+    .sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+}
+function tlVault(){
+  const chs=[...new Set(TL.mistakes.filter(m=>tlVF.s==='all'||m.subject===tlVF.s).map(m=>m.chapter))].sort();
+  if(tlVF.ch!=='all'&&!chs.includes(tlVF.ch))tlVF.ch='all';
+  const list=tlVaultList();
+  const filters=`<div class="tl-filters" style="margin-bottom:16px">
+    ${tlSel('v.s',tlVF.s,[['all','All subjects'],...TL_SUBJ.map(s=>[s,SUBJ[s].name])],'Filter by subject')}
+    ${tlSel('v.ch',tlVF.ch,[['all','All chapters'],...chs.map(c=>[c,c])],'Filter by chapter')}
+    ${tlSel('v.type',tlVF.type,[['all','All error types'],...Object.entries(TL_TYPES).map(([k,v])=>[k,v.label])],'Filter by error type')}
+    ${tlSel('v.status',tlVF.status,[['unresolved','Unresolved'],['resolved','Resolved'],['all','All statuses']],'Filter by status')}
+    <span class="muted" style="font-size:13px;margin-left:auto">${list.length} shown</span></div>`;
+  const cards=list.map((m,i)=>{
+    const t=m.testId?tlTestById(m.testId):null;
+    return `<article class="card mk ${m.resolved?'resolved':''}" style="--c:${SUBJ[m.subject]?.c||'var(--tst)'};animation-delay:${Math.min(i,10)*30}ms">
+      <div class="mk-head"><span class="dot"></span><div class="mk-ch"><b>${esc(m.chapter)}</b><small>${SUBJ[m.subject]?.name||''} · ${tlShortDate(m.date)}${t?` · ${esc(t.name)}`:' · Standalone'}</small></div>
+        <button class="switch ${m.resolved?'on':''}" role="switch" aria-checked="${!!m.resolved}" data-action="tl-resolve" data-id="${m.id}"><i></i>${m.resolved?'Mastered':'Resolve'}</button></div>
+      <div>${tlTypeTag(m.type)}</div>
+      ${m.note?`<p class="mk-note">${esc(m.note)}</p>`:''}
+      ${m.fix?`<div class="mk-fix"><b>Rule</b>${esc(m.fix)}</div>`:''}
+      ${m.img||m.imgData?`<button class="mk-thumb" data-action="tl-img" data-id="${m.id}" aria-label="View screenshot"><img data-mk="${m.id}" alt="Question screenshot"></button>`:''}
+      <div class="mk-foot"><span></span><div style="display:flex;gap:2px">
+        <button class="icon-btn" data-action="tl-edit-mistake" data-id="${m.id}" title="Edit" aria-label="Edit mistake">${ICON.edit}</button>
+        <button class="icon-btn" data-action="tl-del-mistake" data-id="${m.id}" title="Delete" aria-label="Delete mistake">${ICON.trash}</button></div></div>
+    </article>`;
+  }).join('');
+  const empty=TL.mistakes.length
+    ?`<div class="card empty">${tlVF.status==='unresolved'&&!TL.mistakes.some(m=>!m.resolved)?'Every logged mistake is resolved. That\'s exactly how ranks climb.':'No mistakes match these filters.'}</div>`
+    :`<div class="card empty"><p style="margin:0 0 14px">Your vault is empty. After each mock or practice set, log the questions you got wrong — and the rule that prevents it next time.</p><button class="btn primary sm" data-action="tl-add-mistake">${ICON.plus} Add first mistake</button></div>`;
+  return filters+(cards?`<section class="vault">${cards}</section>`:empty);
+}
+function tlChapterOptions(s){return S.chapters.filter(c=>c.s===s).map(c=>`<option value="${esc(c.name)}"></option>`).join('')}
+function tlMistakeModal(id,testId){
+  const m=id?TL.mistakes.find(x=>x.id===id):null;
+  tlPending=null;
+  const subj=m?.subject||'P';
+  const tests=tlSorted(TL.tests).reverse();
+  const linked=m?m.testId:(testId||'');
+  openModal(`<h2>${m?'Edit mistake':'Add to Mistake Vault'}</h2><p class="sub">Name the error, then write the rule that stops it happening again.</p>
+    <form id="mistakeForm" data-id="${id||''}" autocomplete="off">
+      <div class="field"><label for="mfTest">Linked mock</label><select class="input" id="mfTest" name="testId"><option value="">Standalone (practice, PYQ, DPP…)</option>
+        ${tests.map(t=>`<option value="${t.id}" ${linked===t.id?'selected':''}>${esc(t.name)} · ${tlShortDate(t.date)}</option>`).join('')}</select></div>
+      <div class="field"><label>Subject</label><div class="chips">${TL_SUBJ.map(s=>`<label class="chip" style="--c:${SUBJ[s].c}"><input type="radio" name="subject" value="${s}" ${subj===s?'checked':''}><span>${SUBJ[s].name}</span></label>`).join('')}</div></div>
+      <div class="row2"><div class="field"><label for="mfChapter">Chapter</label><input class="input" id="mfChapter" name="chapter" list="tlChList" required placeholder="Start typing…" value="${esc(m?.chapter||'')}"><datalist id="tlChList">${tlChapterOptions(subj)}</datalist><span class="help">From your syllabus, or type your own.</span></div>
+        <div class="field"><label for="mfType">Error type</label><select class="input" id="mfType" name="type">${Object.entries(TL_TYPES).map(([k,v])=>`<option value="${k}" ${(m?.type||'silly')===k?'selected':''}>${v.label}</option>`).join('')}</select></div></div>
+      <div class="field"><label for="mfNote">Question note / what went wrong</label><textarea class="input" id="mfNote" name="note" placeholder="e.g. Took g = 10 but options needed 9.8; also missed the friction on the incline.">${esc(m?.note||'')}</textarea></div>
+      <div class="field"><label for="mfFix">The fix / takeaway rule</label><textarea class="input" id="mfFix" name="fix" placeholder="e.g. Always draw the FBD first and list every force before writing equations.">${esc(m?.fix||'')}</textarea></div>
+      <div class="field"><label>Question screenshot <span class="muted" style="font-weight:400">(optional)</span></label>
+        <label class="tl-drop" for="tlFile"><span>${m?.img||m?.imgData?'Replace image':'Choose an image'}</span><small>Click to browse or press Ctrl+V to paste · auto-compressed under 100 KB</small></label>
+        <input type="file" id="tlFile" accept="image/*" class="hidden">
+        <div id="tlPrev"></div></div>
+      <div class="sheet-actions"><span class="spacer"></span><button type="button" class="btn soft" data-action="close-modal">Cancel</button><button class="btn primary" type="submit" id="mfSave">${m?'Save changes':'Add to vault'}</button></div>
+    </form>`,'wide');
+  if(m&&(m.img||m.imgData))tlImgURL(m).then(src=>{if(src&&$('#tlPrev'))$('#tlPrev').innerHTML=`<div class="tl-prev"><img src="${src}" alt="Current screenshot"><span style="flex:1">Current screenshot</span><button type="button" class="btn xs ghost" data-action="tl-img-remove">Remove</button></div>`});
+}
+async function tlHandleFile(file){
+  if(!file.type.startsWith('image/')){toast('Please choose an image file.');return}
+  $('#tlPrev').innerHTML='<div class="tl-prev muted">Compressing…</div>';
+  try{
+    const blob=await tlCompress(file);
+    if(!blob)throw new Error('compress');
+    if(tlPending&&tlPending.url)URL.revokeObjectURL(tlPending.url);
+    tlPending={blob,url:URL.createObjectURL(blob)};
+    $('#tlPrev').innerHTML=`<div class="tl-prev"><img src="${tlPending.url}" alt="Screenshot preview"><span style="flex:1">${Math.round(blob.size/1024)} KB · ready</span><button type="button" class="btn xs ghost" data-action="tl-img-remove">Remove</button></div>`;
+  }catch(e){$('#tlPrev').innerHTML='';toast('Couldn\'t read that image. Try a PNG or JPG.')}
+}
+async function tlSaveMistake(f){
+  const btn=$('#mfSave');if(btn){btn.disabled=true;btn.style.opacity=.6}
+  const fd=new FormData(f),id=f.dataset.id;
+  const existing=id?TL.mistakes.find(x=>x.id===id):null;
+  const m=existing||{id:uid(),createdAt:Date.now(),date:todayKey(),resolved:false,img:null,imgData:null};
+  Object.assign(m,{testId:fd.get('testId')||null,subject:fd.get('subject')||'P',chapter:(fd.get('chapter')||'').trim()||'General',
+    type:fd.get('type')||'silly',note:(fd.get('note')||'').trim(),fix:(fd.get('fix')||'').trim()});
+  if(!existing&&m.testId){const t=tlTestById(m.testId);if(t)m.date=t.date}
+  if(tlPending==='remove')tlDropImage(m);
+  else if(tlPending&&tlPending.blob){
+    const key=m.img||`img_${m.id}`;
+    try{
+      await TLDB.put(key,tlPending.blob);
+      if(tlImgCache[key]){URL.revokeObjectURL(tlImgCache[key]);delete tlImgCache[key]}
+      m.img=key;m.imgData=null;
+    }catch(e){ m.imgData=await tlBlobToDataURL(tlPending.blob);m.img=null; }
+    URL.revokeObjectURL(tlPending.url);
   }
+  if(!existing)TL.mistakes.push(m);
+  tlPending=null;tlSave();closeModal();render();
+  toast(existing?'Mistake updated.':`Logged. ${m.fix?'Your rule is in the vault.':'Add a fix rule later — that\'s where the marks come back.'}`);
+}
+
+/* ---------- 3. Analytics ---------- */
+function tlTrendSVG(tests){
+  const W=680,H=250,pl=40,pr=18,pt=16,pb=36,n=tests.length;
+  const x=i=>n===1?pl+(W-pl-pr)/2:pl+i*(W-pl-pr)/(n-1);
+  const y=v=>pt+(1-Math.max(0,Math.min(100,v))/100)*(H-pt-pb);
+  const pts=tests.map((t,i)=>({t,c:tlCalc(t),i}));
+  const line=k=>pts.map((p,j)=>`${j?'L':'M'}${x(p.i).toFixed(1)},${y(p.c[k]).toFixed(1)}`).join(' ');
+  const area=n>1?`${line('pct')} L${x(n-1).toFixed(1)},${y(0)} L${x(0).toFixed(1)},${y(0)} Z`:'';
+  const step=Math.max(1,Math.ceil(n/8));
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Score and accuracy trend">
+    ${[0,25,50,75,100].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${v}%</text>`).join('')}
+    ${area?`<path d="${area}" fill="color-mix(in oklab,var(--ink) 7%,transparent)"/>`:''}
+    <path d="${line('acc')}" fill="none" stroke="var(--hi)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 0"/>
+    <path d="${line('pct')}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${pts.map(p=>`<g><circle cx="${x(p.i)}" cy="${y(p.c.acc)}" r="4" fill="var(--surface)" stroke="var(--hi)" stroke-width="2"><title>${esc(p.t.name)} · accuracy ${tlNum(p.c.acc)}%</title></circle>
+      <circle cx="${x(p.i)}" cy="${y(p.c.pct)}" r="4.5" fill="var(--ink)" stroke="var(--surface)" stroke-width="2"><title>${esc(p.t.name)} · ${tlNum(p.c.total)}/${tlNum(p.c.max)} (${tlNum(p.c.pct)}%)</title></circle></g>`).join('')}
+    ${pts.filter(p=>p.i%step===0||p.i===n-1).map(p=>`<text x="${x(p.i)}" y="${H-12}" text-anchor="middle">${tlShortDate(p.t.date)}</text>`).join('')}
+  </svg>`;
+}
+function tlDonut(entries,total){
+  const r=54,C=2*Math.PI*r;let off=0;
+  const segs=entries.filter(e=>e.n).map(e=>{const len=e.n/total*C;const s=`<circle cx="70" cy="70" r="${r}" fill="none" stroke="${e.c}" stroke-width="18" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}"><title>${esc(e.label)}: ${e.n}</title></circle>`;off+=len;return s}).join('');
+  return `<svg width="140" height="140" viewBox="0 0 140 140" aria-label="Error type breakdown"><g transform="rotate(-90 70 70)"><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="18"/>${segs}</g>
+    <text x="70" y="68" text-anchor="middle" style="font-family:var(--serif);font-size:28px;fill:var(--ink)">${total}</text><text x="70" y="88" text-anchor="middle" style="font-size:12px;fill:var(--ink-3)">mistakes</text></svg>`;
+}
+function tlAnalytics(){
+  const trendTests=tlSorted(tlFiltered(tlAF));
+  const trend=trendTests.length
+    ?`<div class="chart">${tlTrendSVG(trendTests)}</div>`
+    :`<div class="empty">${TL.tests.length?'No mocks match these filters.':'Log a couple of mocks and your trend appears here.'}</div>`;
+  let trendNote='';
+  if(trendTests.length>=2){
+    const a=tlCalc(trendTests[0]),b=tlCalc(trendTests[trendTests.length-1]);
+    const dp=b.pct-a.pct,da=b.acc-a.acc;
+    trendNote=`<p class="muted" style="font-size:13px;margin:10px 0 0">Since your first filtered mock: score <b style="color:var(--ink)">${dp>=0?'+':''}${tlNum(dp)} pts</b>, accuracy <b style="color:var(--ink)">${da>=0?'+':''}${tlNum(da)} pts</b>.${da<0&&dp>=0?' Score is up but accuracy is slipping — you may be guessing more.':''}</p>`;
+  }
+  const total=TL.mistakes.length;
+  const entries=Object.entries(TL_TYPES).map(([k,v])=>({k,label:v.label,c:v.c,n:TL.mistakes.filter(m=>m.type===k).length}));
+  const breakdown=total
+    ?`<div class="donut-wrap">${tlDonut(entries,total)}<div class="tl-leg">${entries.map(e=>`<div class="tl-leg-row" style="--c:${e.c}"><i></i><span>${e.label}</span><span class="muted">${e.n}</span><b style="text-align:right">${Math.round(e.n/total*100)}%</b></div>`).join('')}</div></div>`
+    :'<div class="empty">Log mistakes to see what kind of errors cost you most.</div>';
+  const recM=TL.mistakes.filter(m=>TL_TYPES[m.type]?.rec);
+  const recUn=recM.filter(m=>!m.resolved).length;
+  const recCard=`<div class="card" style="--c:var(--ok)"><div class="card-head"><h2>Recoverable marks</h2>${ICON.spark.replace('<svg','<svg width="18" height="18" style="color:var(--rev)"')}</div>
+    ${total?`<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="rec-big">${recM.length}</span><span class="muted">of ${total} mistakes (${Math.round(recM.length/total*100)}%) were avoidable</span></div>
+    <p style="margin:12px 0 14px;font-size:14px;color:var(--ink-2)">At JEE Main marking each one costs 5 marks (4 missed + 1 negative) — that's <b style="color:var(--ink)">≈ ${recM.length*5} marks</b> you already knew how to get. <b style="color:var(--ink)">${recUn}</b> still unresolved.</p>
+    ${['silly','reading','formula'].map(k=>{const n=recM.filter(m=>m.type===k).length;return `<div class="split-row" style="--c:${TL_TYPES[k].c};margin-top:8px"><span>${TL_TYPES[k].label.split(' / ')[0]}</span><div class="track"><i style="width:${recM.length?n/recM.length*100:0}%"></i></div><span class="tabular muted" style="text-align:right">${n}</span></div>`}).join('')}`
+    :'<div class="empty">Silly, reading and formula errors will be summed here — they\'re the cheapest marks to win back.</div>'}</div>`;
+  const groups={};
+  TL.mistakes.filter(m=>!m.resolved).forEach(m=>{const k=m.subject+'|'+m.chapter;(groups[k]=groups[k]||{s:m.subject,ch:m.chapter,n:0}).n++});
+  const top=Object.values(groups).sort((a,b)=>b.n-a.n||a.ch.localeCompare(b.ch)).slice(0,5);
+  const maxN=top[0]?.n||1;
+  const red=`<div class="card"><div class="card-head"><h2>Red-zone chapters</h2><span class="muted" style="font-size:12px">most unresolved</span></div>
+    ${top.length?top.map((g,i)=>`<div class="rz-row" style="--c:${SUBJ[g.s].c}"><span class="rank">${i+1}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b style="font-weight:600">${esc(g.ch)}</b> <span class="muted" style="font-size:12px">${SUBJ[g.s].name}</span></span><div class="track"><i style="width:${g.n/maxN*100}%"></i></div><b class="tabular" style="text-align:right">${g.n}</b><button type="button" class="btn xs soft" data-action="tl-schedule-red" data-s="${g.s}" data-ch="${esc(g.ch)}" title="Add a 45-min revision block to Today's plan">+ Schedule</button></div>`).join('')
+      +`<p class="muted" style="font-size:13px;margin:12px 0 0">Tap + Schedule to drop a 45-min mistake drill into your next free slot.</p>`
+    :'<div class="empty">No unresolved mistakes. Nothing in the red zone.</div>'}</div>`;
+  const orderMap={};
+  trendTests.forEach(t=>{
+    const ord=(t.order||'').trim();if(!ord)return;
+    const c=tlCalc(t);
+    const o=orderMap[ord]||(orderMap[ord]={ord,n:0,pct:0,acc:0});
+    o.n++;o.pct+=c.pct;o.acc+=c.acc;
+  });
+  const orders=Object.values(orderMap).map(o=>({ord:o.ord,n:o.n,avgPct:o.pct/o.n,avgAcc:o.acc/o.n})).sort((a,b)=>b.avgPct-a.avgPct||b.avgAcc-a.avgAcc);
+  const orderCard=`<div class="card"><div class="card-head"><h2>Attempt order comparison</h2><span class="muted" style="font-size:12px">avg score &amp; accuracy</span></div>
+    ${orders.length?orders.map((o,i)=>`<div class="ord-row"><div class="ord-name"><span>${esc(o.ord)}</span>${i===0&&orders.length>1?'<span class="tag" style="--c:var(--ok)">Best</span>':''}<span class="muted" style="font-size:12px;font-weight:400">${o.n} test${o.n>1?'s':''}</span></div><div class="ord-stat"><b>${tlNum(o.avgPct)}%</b><small>Score</small></div><div class="ord-stat"><b>${tlNum(o.avgAcc)}%</b><small>Accuracy</small></div></div>`).join('')
+      +(orders.length>1?`<p class="muted" style="font-size:13px;margin:12px 0 0"><b style="color:var(--ink)">${esc(orders[0].ord)}</b> leads by ${tlNum(orders[0].avgPct-orders[1].avgPct)} pts on average.</p>`:'<p class="muted" style="font-size:13px;margin:12px 0 0">Log a mock with another attempt order to see which sequence suits you best.</p>')
+    :'<div class="empty">Log mocks with an attempt order to see which subject sequence scores highest.</div>'}</div>`;
+  return `<section class="card" style="margin-bottom:16px"><div class="card-head" style="flex-wrap:wrap"><div><h2>Score & accuracy trend</h2>
+      <div class="legend" style="margin-top:6px"><span style="--c:var(--ink)"><i></i>Score %</span><span style="--c:var(--hi)"><i></i>Accuracy %</span></div></div>
+      <div class="tl-filters">${tlSel('a.src',tlAF.src,tlSrcOpts,'Trend source filter')}${tlSel('a.exam',tlAF.exam,tlExamOpts,'Trend exam filter')}</div></div>
+      ${trend}${trendNote}</section>
+    <section class="grid2 tl-even">
+      <div class="card"><div class="card-head"><h2>Error-type breakdown</h2></div>${breakdown}</div>
+      ${recCard}
+    </section>
+    <section class="grid2 tl-even" style="margin-top:16px">${red}${orderCard}</section>`;
+}
+
+/* ---------- 4. Pre-test review ---------- */
+function tlReviewModal(){
+  const un=TL.mistakes.filter(m=>!m.resolved);
+  const freq=Object.entries(TL_TYPES).map(([k,v])=>({k,v,n:TL.mistakes.filter(m=>m.type===k).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,2);
+  const top=freq.length?`<div class="review-top">${freq.map((x,i)=>`<div class="review-type" style="--c:${x.v.c}"><div class="lbl">#${i+1} habit · ${x.n} time${x.n>1?'s':''}</div><h3>${x.v.label}</h3><p>${x.v.tip}</p></div>`).join('')}</div>`:'';
+  const keyOf=m=>tlRG==='subject'?m.subject:m.type;
+  const order=tlRG==='subject'?TL_SUBJ:Object.keys(TL_TYPES);
+  const groups=order.map(k=>({k,items:un.filter(m=>keyOf(m)===k)})).filter(g=>g.items.length);
+  const list=groups.map(g=>{
+    const head=tlRG==='subject'?`<span class="dot" style="--c:${SUBJ[g.k].c}"></span>${SUBJ[g.k].name}`:`<span class="dot" style="--c:${TL_TYPES[g.k].c}"></span>${TL_TYPES[g.k].label}`;
+    return `<div class="review-group"><h3>${head} <span class="muted" style="font-weight:500">${g.items.length}</span></h3>
+      ${g.items.map(m=>`<div class="review-item"><div><div class="rule">${esc(m.fix||'No rule written yet — add one after the test.')}</div>
+        <div class="meta">${esc(m.chapter)} · ${tlRG==='subject'?esc(TL_TYPES[m.type]?.label||''):SUBJ[m.subject].name}</div>${m.note?`<div class="note">${esc(m.note)}</div>`:''}</div>
+        <button class="btn xs soft" data-action="tl-resolve" data-id="${m.id}" data-review="1">${ICON.check.replace('<svg','<svg width="12" height="12"')} Mastered</button></div>`).join('')}</div>`;
+  }).join('');
+  openModal(`<p class="eyebrow">Pre-exam review · 3 minutes</p><h2>Read your rules. Then begin.</h2>
+    <p class="sub">${un.length?`${un.length} unresolved mistake${un.length>1?'s':''}. Skim each rule once — you're priming the exact habits this test will check.`:'Nothing unresolved. Walk in calm and trust your preparation.'}</p>
+    ${top}
+    ${un.length?`<div class="seg" style="margin-bottom:4px"><button class="${tlRG==='subject'?'on':''}" data-action="tl-review-group" data-g="subject">By subject</button><button class="${tlRG==='type'?'on':''}" data-action="tl-review-group" data-g="type">By error type</button></div>${list}`:''}
+    <div class="sheet-actions" style="margin-top:22px"><span class="spacer"></span><button class="btn primary" data-action="tl-ready">${ICON.play} I'm ready — start the mock</button></div>`,'wide');
+}
+
+/* ---------- Hydration ---------- */
+function tlAfterRender(){
+  document.querySelectorAll('img[data-mk]').forEach(el=>{
+    const m=TL.mistakes.find(x=>x.id===el.dataset.mk);if(!m)return;
+    tlImgURL(m).then(src=>{if(src)el.src=src;else el.closest('.mk-thumb')?.remove()});
+  });
+}
+
+/* ---------- Events ---------- */
+Object.assign(handlers,{
+  'tl-tab':el=>{tlTab=el.dataset.t;render()},
+  'tl-add-test':()=>tlTestModal(null),
+  'tl-edit-test':el=>tlTestModal(el.dataset.id),
+  'tl-del-test':el=>{const t=tlTestById(el.dataset.id);if(!t)return;const n=TL.mistakes.filter(m=>m.testId===t.id).length;
+    if(!confirm(`Delete "${t.name}"?${n?` Its ${n} linked mistake${n>1?'s':''} will stay in the vault as standalone.`:''}`))return;
+    TL.tests=TL.tests.filter(x=>x.id!==t.id);TL.mistakes.forEach(m=>{if(m.testId===t.id)m.testId=null});tlSave();render();toast('Mock deleted.')},
+  'tl-add-mistake':el=>tlMistakeModal(null,el.dataset.test||null),
+  'tl-edit-mistake':el=>tlMistakeModal(el.dataset.id),
+  'tl-del-mistake':el=>{const m=TL.mistakes.find(x=>x.id===el.dataset.id);if(!m||!confirm('Delete this mistake from the vault?'))return;
+    tlDropImage(m);TL.mistakes=TL.mistakes.filter(x=>x.id!==m.id);tlSave();render();toast('Mistake deleted.')},
+  'tl-resolve':el=>{const m=TL.mistakes.find(x=>x.id===el.dataset.id);if(!m)return;m.resolved=!m.resolved;m.resolvedAt=m.resolved?Date.now():null;tlSave();
+    if(m.resolved)toast('Mastered. One less way to lose marks.');
+    render();if(el.dataset.review)tlReviewModal()},
+  'tl-review':tlReviewModal,
+  'tl-review-group':el=>{tlRG=el.dataset.g;tlReviewModal()},
+  'tl-ready':()=>{closeModal();toast('Go. Trust your rules, follow your attempt order.')},
+  'tl-img':async el=>{const m=TL.mistakes.find(x=>x.id===el.dataset.id);const src=m&&await tlImgURL(m);if(!src)return;
+    openModal(`<div class="card-head"><h2>${esc(m.chapter)}</h2><button class="icon-btn" data-action="close-modal" aria-label="Close">${ICON.close}</button></div><div class="lightbox"><img src="${src}" alt="Question screenshot"></div>${m.fix?`<div class="mk-fix" style="margin-top:14px"><b>Rule</b>${esc(m.fix)}</div>`:''}`,'wide')},
+  'tl-img-remove':()=>{if(tlPending&&tlPending.url)URL.revokeObjectURL(tlPending.url);tlPending='remove';const fi=$('#tlFile');if(fi)fi.value='';$('#tlPrev').innerHTML='<div class="tl-prev muted">Image will be removed when you save.</div>'},
+  'export-backup':()=>exportMomentumBackup(),
+  'import-backup':()=>{$('#importBackupFile')?.click()},
+  'tl-schedule-red':el=>{
+    const s=el.dataset.s,ch=el.dataset.ch;
+    const k=todayKey(),dur=45;
+    const bl=getDay(k).filter(x=>x.status!=='skipped');
+    let t=Math.ceil(nowMin()/5)*5;
+    const busy=bl.map(x=>[toMin(x.start),toMin(x.start)+x.dur]).sort((a,c)=>a[0]-c[0]);
+    for(const [st,en] of busy){if(t+dur<=st)break;if(t<en)t=Math.max(t,en)}
+    const title=`${SUBJ[s]?.name||''}: ${ch} — mistake drill`;
+    const cue=`Open Test Lab Mistake Vault and re-solve unresolved ${ch} errors without looking at the fix first.`;
+    if(t+dur<=23*60+30){
+      getDay(k).push({id:uid(),subject:'R',title,start:fromMin(t),dur,cue,status:'planned',focusMin:0});
+      save();
+      toast(`Scheduled ${esc(ch)} drill at ${fmt12plain(fromMin(t))} today.`,{label:'View Today',fn:()=>{view='today';render()}});
+    }else{
+      const tm=addDays(k,1),tb=getDay(tm);
+      const last=tb.filter(x=>x.subject!=='X').reduce((a,x)=>Math.max(a,toMin(x.start)+x.dur),toMin('06:00'));
+      const slot=fromMin(Math.min(last,21*60));
+      tb.push({id:uid(),subject:'R',title,start:slot,dur,cue,status:'planned',focusMin:0,carried:true});
+      save();
+      toast(`Today is full — scheduled ${esc(ch)} drill for tomorrow at ${fmt12plain(slot)}.`);
+    }
+  },
+  'tl-goto-ch':el=>{
+    const s=el.dataset.s,ch=el.dataset.ch;
+    const match=TL.mistakes.find(m=>!m.resolved&&m.subject===s&&(m.chapter||'').trim().toLowerCase()===ch.trim().toLowerCase());
+    tlVF.s=s;tlVF.ch=match?match.chapter:ch;tlVF.type='all';tlVF.status='unresolved';
+    tlTab='vault';view='testlab';render();window.scrollTo({top:0,behavior:'smooth'});
+  },
+});
+
+async function exportMomentumBackup(){
+  const btn=$('#exportBackupBtn');
+  if(btn){btn.disabled=true;btn.textContent='Exporting…'}
+  try{
+    const images={};
+    try{
+      const all=await TLDB.getAll();
+      for(const [k,blob] of Object.entries(all)){
+        if(blob)images[k]=await tlBlobToDataURL(blob);
+      }
+    }catch(e){}
+    const payload={format:'momentum-backup',v:1,exportedAt:new Date().toISOString(),core:S,testLab:TL,images};
+    const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=`momentum-backup-${todayKey()}.json`;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    const imgCount=Object.keys(images).length;
+    toast(`Backup exported (${TL.tests.length} mocks, ${TL.mistakes.length} mistakes${imgCount?`, ${imgCount} screenshots`:''}).`);
+  }catch(e){
+    toast('Could not export backup.');
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent='Export backup (.json)'}
+  }
+}
+
+async function importMomentumBackup(file){
+  try{
+    const text=await file.text();
+    const data=JSON.parse(text);
+    let core=null,testLab=null,images=null;
+    if(data&&data.format==='momentum-backup'&&data.core&&data.core.v===1){
+      core=data.core;
+      if(data.testLab&&data.testLab.v===1&&Array.isArray(data.testLab.tests)&&Array.isArray(data.testLab.mistakes))testLab=data.testLab;
+      if(data.images&&typeof data.images==='object')images=data.images;
+    }else if(data&&data.v===1&&data.settings&&Array.isArray(data.chapters)){
+      core=data;
+    }else{
+      toast('Invalid backup file. Choose a Momentum .json backup.');
+      return;
+    }
+    if(!confirm('Restore this backup? Current data on this device will be replaced.'))return;
+    S=core;
+    if(!S.days)S.days={};
+    if(!Array.isArray(S.sessions))S.sessions=[];
+    if(!S.reflections)S.reflections={};
+    if(!Array.isArray(S.parking))S.parking=[];
+    if(!Array.isArray(S.template)||!S.template.length)S.template=DEFAULT_TEMPLATE.map(b=>({...b}));
+    save();
+    if(testLab){
+      Object.keys(tlImgCache).forEach(k=>{URL.revokeObjectURL(tlImgCache[k]);delete tlImgCache[k]});
+      TL=testLab;
+      if(images){
+        let idbOk=true;
+        try{await TLDB.clear()}catch(e){idbOk=false}
+        for(const [k,dataURL] of Object.entries(images)){
+          if(typeof dataURL!=='string'||!dataURL.startsWith('data:'))continue;
+          if(idbOk){
+            try{await TLDB.put(k,tlDataURLToBlob(dataURL))}
+            catch(e){idbOk=false;TL.mistakes.forEach(m=>{if(m.img===k){m.imgData=dataURL;m.img=null}})}
+          }else{
+            TL.mistakes.forEach(m=>{if(m.img===k){m.imgData=dataURL;m.img=null}});
+          }
+        }
+      }
+      tlSave();
+    }
+    const th=S.settings.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    document.documentElement.dataset.theme=th;
+    closeModal();render();
+    toast(testLab?'Full backup restored (schedule + Test Lab).':'Core backup restored (existing Test Lab data kept).');
+  }catch(e){
+    toast('Could not read that backup file. Make sure it is valid JSON.');
+  }
+}
+
+document.addEventListener('paste',e=>{
+  if(!$('#mistakeForm')||$('#modal').classList.contains('hidden'))return;
+  const items=e.clipboardData?.items;
+  if(!items)return;
+  for(const item of items){
+    if(item.type&&item.type.startsWith('image/')){
+      const file=item.getAsFile();
+      if(file){e.preventDefault();tlHandleFile(file);toast('Screenshot pasted from clipboard.');break}
+    }
+  }
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.tlf){const [g,k]=el.dataset.tlf.split('.');({h:tlHF,v:tlVF,a:tlAF})[g][k]=el.value;if(g==='v'&&k==='s')tlVF.ch='all';render();return}
+  if(el.name==='exam'&&el.form?.id==='testForm'){tlApplyExam(el.form);tlUpdatePreview(el.form);return}
+  if(el.name==='subject'&&el.form?.id==='mistakeForm'){const dl=$('#tlChList');if(dl)dl.innerHTML=tlChapterOptions(el.value);return}
+  if(el.id==='tlFile'&&el.files&&el.files[0])tlHandleFile(el.files[0]);
+  if(el.id==='importBackupFile'&&el.files&&el.files[0]){const f=el.files[0];el.value='';importMomentumBackup(f)}
+});
+document.addEventListener('input',e=>{
+  const f=e.target.form;if(!f||f.id!=='testForm')return;
+  if(e.target.name==='customMax')tlDistributeMax(f);
+  tlUpdatePreview(f);
+});
+document.addEventListener('submit',e=>{
+  const f=e.target;
+  if(f.id==='testForm'){
+    e.preventDefault();
+    const id=f.dataset.id,data=tlReadTestForm(f);
+    if(id){const t=tlTestById(id);if(t)Object.assign(t,data)}
+    else TL.tests.push({...data,id:uid(),createdAt:Date.now()});
+    tlSave();closeModal();tlTab='mocks';render();
+    const c=tlCalc(data);
+    toast(id?'Mock updated.':`Saved: ${tlNum(c.total)}/${tlNum(c.max)} (${tlNum(c.pct)}%). Now log its mistakes while they're fresh.`,id?null:{label:'Add mistake',fn:()=>tlMistakeModal(null,TL.tests[TL.tests.length-1].id)});
+  }
+  if(f.id==='mistakeForm'){e.preventDefault();tlSaveMistake(f)}
+});
 </script>
 </body>
 </html>
