@@ -4,7 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Momentum — JEE Self-Study, On Schedule</title>
+<!-- Momentum JEE · Copyright (c) 2026 Krithan. All rights reserved. Official release: https://krithan1187.github.io/momentum-jee/ -->
 <meta name="description" content="Momentum keeps JEE self-study on schedule using implementation intentions, spaced revision, 5-minute ignition and never-miss-twice streaks." />
+<meta name="author" content="Krithan" />
+<meta name="copyright" content="© 2026 Krithan. All rights reserved." />
+<link rel="manifest" href="manifest.json" />
 <style>
 :root{
   --bg:#f4f0e8; --surface:#fffdf8; --surface-2:#efe9de; --surface-3:#e6dfd2;
@@ -445,6 +449,14 @@ textarea.input{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
   .row2{grid-template-columns:1fr}
 }
 .mobile-only{display:none!important}
+.side-credit{font-size:11px;color:var(--ink-3);padding:0 10px;margin-top:-18px;letter-spacing:.02em;opacity:.85;user-select:none}
+.wm-bg{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.035;background-repeat:repeat;background-size:320px 200px}
+[data-theme="dark"] .wm-bg{opacity:.04}
+.wm-corner{position:fixed;right:16px;bottom:14px;z-index:25;pointer-events:none;user-select:none;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--ink-3);opacity:.48;padding:4px 9px;border-radius:99px;background:color-mix(in oklab,var(--surface) 65%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line)}
+.unofficial-bar{position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:9px 16px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:500;text-align:center;box-shadow:0 6px 20px -10px rgba(0,0,0,.45)}
+.unofficial-bar a{color:var(--hi);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.settings-credit{text-align:center;font-size:11px;color:var(--ink-3);margin:14px 0 0;letter-spacing:.02em;user-select:none}
+@media (max-width:960px){.wm-corner{right:12px;bottom:84px;font-size:10px;padding:3px 8px}}
 </style>
 </head>
 <body>
@@ -460,6 +472,7 @@ textarea.input{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
       <button class="icon-btn" id="themeBtn" data-action="theme" title="Toggle theme" aria-label="Toggle theme"></button>
       <button class="icon-btn" data-action="settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
+    <div class="side-credit" id="sideCredit">Momentum · by Krithan</div>
   </aside>
   <div class="m-tools"><button class="icon-btn" id="mThemeBtn" data-action="theme" aria-label="Toggle theme"></button><button class="icon-btn" data-action="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
   <main id="view"></main>
@@ -995,7 +1008,8 @@ function settingsModal(){
       <input type="file" id="importBackupFile" accept="application/json,.json" class="hidden">
     </div>
     <div class="sheet-actions"><button type="button" class="btn ghost" data-action="reset" style="color:var(--hi)">Reset all data</button><span class="spacer"></span>
-      <button type="button" class="btn soft" data-action="close-modal">Cancel</button><button class="btn primary" type="submit">Save</button></div></form>`);
+      <button type="button" class="btn soft" data-action="close-modal">Cancel</button><button class="btn primary" type="submit">Save</button></div>
+    <p class="settings-credit">© 2026 Momentum JEE · Built by Krithan</p></form>`);
 }
 function onboarding(){
   openModal(`<p class="eyebrow">Welcome to Momentum</p><h2>Let's build a schedule you'll actually keep.</h2>
@@ -1752,6 +1766,55 @@ document.addEventListener('submit',e=>{
   }
   if(f.id==='mistakeForm'){e.preventDefault();tlSaveMistake(f)}
 });
+</script>
+<script>
+(function(){
+  var _d=function(s){return atob(s)};
+  var H=_d("a3JpdGhhbjExODcuZ2l0aHViLmlv"),U=_d("aHR0cHM6Ly9rcml0aGFuMTE4Ny5naXRodWIuaW8vbW9tZW50dW0tamVlLw=="),D=_d("a3JpdGhhbjExODcuZ2l0aHViLmlvL21vbWVudHVtLWplZQ=="),W=_d("TW9tZW50dW0gwrcgYnkgS3JpdGhhbg=="),T=_d("TU9NRU5UVU0gwrcgQlkgS1JJVEhBTg=="),
+      M1=_d("VW5vZmZpY2lhbCBjb3B5IMK3IE9yaWdpbmFsIE1vbWVudHVtIEpFRSBieSBLcml0aGFuIOKAlCA="),M2=_d("T2ZmbGluZSBjb3B5IMK3IE9mZmljaWFsIE1vbWVudHVtIEpFRSBieSBLcml0aGFuIOKAlCA="),L1=_d("bG9jYWxob3N0"),L2=_d("MTI3LjAuMC4x");
+  var _svg=function(){
+    var dark=document.documentElement.dataset.theme==='dark';
+    var col=dark?'#f2ede4':'#1c1a17';
+    return 'url("data:image/svg+xml;utf8,'+encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><text x="160" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" letter-spacing="3" fill="'+col+'" transform="rotate(-22 160 100)">'+T+'</text></svg>'
+    )+'")';
+  };
+  var _ensure=function(){
+    if(!document.body)return;
+    var bg=document.getElementById('mWmBg');
+    if(!bg){bg=document.createElement('div');bg.id='mWmBg';bg.className='wm-bg';bg.setAttribute('aria-hidden','true');document.body.prepend(bg)}
+    bg.style.backgroundImage=_svg();
+    bg.style.display='block';bg.style.visibility='visible';bg.style.pointerEvents='none';
+
+    var c=document.getElementById('mWmCorner');
+    if(!c){c=document.createElement('div');c.id='mWmCorner';c.className='wm-corner';c.setAttribute('aria-hidden','true');document.body.appendChild(c)}
+    if(c.textContent!==W)c.textContent=W;
+    c.style.display='block';c.style.visibility='visible';c.style.opacity='0.48';
+
+    var sc=document.getElementById('sideCredit');
+    if(sc&&sc.textContent!==W)sc.textContent=W;
+
+    var host=(location.hostname||'').toLowerCase();
+    var proto=(location.protocol||'').toLowerCase();
+    var isOfficial=(host===H||host===L1||host===L2);
+    if(!isOfficial){
+      var bar=document.getElementById('mUnoffBar');
+      if(!bar){bar=document.createElement('div');bar.id='mUnoffBar';bar.className='unofficial-bar';document.body.prepend(bar)}
+      var msg=(proto==='file:'||!host)?M2:M1;
+      bar.innerHTML='<span>'+msg+'</span><a href="'+U+'" target="_blank" rel="noopener noreferrer">'+D+'</a>';
+      bar.style.display='flex';bar.style.visibility='visible';bar.style.opacity='1';
+    }
+  };
+  _ensure();
+  var _busy=false;
+  var _mo=new MutationObserver(function(){
+    if(_busy)return;
+    _busy=true;
+    try{_ensure()}finally{setTimeout(function(){_busy=false},50)}
+  });
+  _mo.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','data-theme']});
+  setInterval(_ensure,4000);
+})();
 </script>
 </body>
 </html>
