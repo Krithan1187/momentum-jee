@@ -51,10 +51,12 @@ button{cursor:pointer;border:0;background:none}
 /* ---------- Layout ---------- */
 .app{position:relative;z-index:1;display:grid;grid-template-columns:240px 1fr;min-height:100vh}
 .side{position:sticky;top:0;height:100vh;padding:28px 18px;display:flex;flex-direction:column;gap:28px;border-right:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;padding:0 10px}
-.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--ink);display:grid;place-items:center;box-shadow:var(--shadow);flex:none}
 .brand-mark svg{width:18px;height:18px}
-.brand-name{font-family:var(--serif);font-size:21px;letter-spacing:-.01em;font-weight:600}
+.brand-text{display:flex;flex-direction:column;gap:2px;line-height:1}
+.brand-name{font-family:var(--serif);font-size:21px;letter-spacing:-.01em;font-weight:600;line-height:1.05}
+.brand-by{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--hi);font-weight:600;line-height:1.1}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav button{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--ink-2);font-weight:500;letter-spacing:-.005em;transition:background .2s,color .2s}
 .nav button svg{width:18px;height:18px;opacity:.8}
@@ -68,7 +70,8 @@ button{cursor:pointer;border:0;background:none}
 .icon-btn:hover{background:var(--surface-2);color:var(--ink)}
 .icon-btn svg{width:18px;height:18px}
 
-main{padding:40px clamp(18px,4vw,56px) 120px;max-width:1180px;width:100%;margin:0 auto}
+.main-col{display:flex;flex-direction:column;min-height:100vh;min-width:0}
+main{flex:1;padding:40px clamp(18px,4vw,56px) 52px;max-width:1180px;width:100%;margin:0 auto}
 .tabbar{display:none}
 
 /* ---------- Type ---------- */
@@ -297,10 +300,19 @@ textarea.input{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- Responsive ---------- */
+.m-bar{display:none}
 @media (max-width:960px){
   .app{grid-template-columns:1fr}
   .side{display:none}
-  main{padding:24px 16px 110px}
+  .m-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+  .m-brand{display:inline-flex;align-items:center;gap:8px;min-width:0}
+  .m-brand .brand-mark{width:25px;height:25px;border-radius:7px}
+  .m-brand .brand-mark svg{width:14px;height:14px}
+  .m-brand-name{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:-.015em;color:var(--ink);line-height:1}
+  .m-brand-dot{color:var(--ink-3);font-size:13px;line-height:1}
+  .m-brand-by{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--hi);line-height:1;white-space:nowrap}
+  .m-tools{display:flex!important;align-items:center;gap:2px;margin-right:-6px}
+  main{padding:20px 16px 36px}
   .tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;padding:6px;border-radius:20px;background:color-mix(in oklab,var(--surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow-lg);justify-content:space-around}
   .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:14px;font-size:11px;font-weight:600;color:var(--ink-3);white-space:nowrap}
   .tabbar button svg{width:20px;height:20px}
@@ -308,7 +320,6 @@ textarea.input{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
   .grid2{grid-template-columns:1fr}
   .mobile-only{display:inline-flex!important}
   #toasts{bottom:96px}
-  .m-tools{display:flex!important;position:absolute;top:18px;right:14px;z-index:5;gap:2px}
 }
 .m-tools{display:none}
 
@@ -548,6 +559,19 @@ textarea.input{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
   .qp-stuck-r2{grid-template-columns:1fr}
   .qp-kpis{gap:8px}
 }
+
+/* ---------- Editorial Founder Signature & Colophon ---------- */
+.colophon{max-width:1180px;width:100%;margin:0 auto;padding:0 clamp(18px,4vw,56px) 34px}
+.colophon-in{border-top:1px solid var(--line);padding-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:var(--ink-3);letter-spacing:.01em}
+.colophon-brand{font-family:var(--serif);font-size:14px;font-weight:500;color:var(--ink-2);letter-spacing:-.01em}
+.colophon-dot{opacity:.55}
+.colophon-author{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--ink);letter-spacing:-.005em}
+.settings-credit{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;color:var(--ink-3);letter-spacing:.01em}
+.settings-credit span{font-family:var(--serif);font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.settings-credit b{font-weight:600;color:var(--hi)}
+@media (max-width:960px){
+  .colophon{padding:0 16px 108px}
+}
 </style>
 </head>
 <body>
@@ -555,7 +579,10 @@ textarea.input{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
   <aside class="side" aria-label="Primary">
     <div class="brand">
       <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 L10 8 L14 14 L20 5"/></svg></div>
-      <span class="brand-name">Momentum</span>
+      <div class="brand-text">
+        <span class="brand-name">Momentum</span>
+        <span class="brand-by">by Krithan</span>
+      </div>
     </div>
     <nav class="nav" id="nav"></nav>
     <div class="side-count" id="sideCount"></div>
@@ -564,8 +591,21 @@ textarea.input{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
       <button class="icon-btn" data-action="settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
   </aside>
-  <div class="m-tools"><button class="icon-btn" id="mThemeBtn" data-action="theme" aria-label="Toggle theme"></button><button class="icon-btn" data-action="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
-  <main id="view"></main>
+  <div class="main-col">
+    <header class="m-bar">
+      <div class="m-brand">
+        <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 L10 8 L14 14 L20 5"/></svg></div>
+        <span class="m-brand-name">Momentum</span>
+        <span class="m-brand-dot" aria-hidden="true">·</span>
+        <span class="m-brand-by">by Krithan</span>
+      </div>
+      <div class="m-tools"><button class="icon-btn" id="mThemeBtn" data-action="theme" aria-label="Toggle theme"></button><button class="icon-btn" data-action="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
+    </header>
+    <main id="view"></main>
+    <footer class="colophon" aria-label="Colophon">
+      <div class="colophon-in"><span class="colophon-brand">Momentum</span><span class="colophon-dot" aria-hidden="true">·</span><span>Crafted by <strong class="colophon-author">Krithan</strong></span></div>
+    </footer>
+  </div>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Primary mobile"></nav>
 <div id="focus" class="focus hidden" role="dialog" aria-label="Focus session"></div>
@@ -1107,7 +1147,8 @@ function settingsModal(){
         <input type="file" id="backupFile" accept=".json,application/json" class="hidden">
       </div></div>
     <div class="sheet-actions"><button type="button" class="btn ghost" data-action="reset" style="color:var(--hi)">Reset all data</button><span class="spacer"></span>
-      <button type="button" class="btn soft" data-action="close-modal">Cancel</button><button class="btn primary" type="submit">Save</button></div></form>`);
+      <button type="button" class="btn soft" data-action="close-modal">Cancel</button><button class="btn primary" type="submit">Save</button></div></form>
+    <div class="settings-credit"><span>Momentum</span> — Designed &amp; built by <b>Krithan</b></div>`);
 }
 function onboarding(){
   openModal(`<p class="eyebrow">Welcome to Momentum</p><h2>Let's build a schedule you'll actually keep.</h2>
